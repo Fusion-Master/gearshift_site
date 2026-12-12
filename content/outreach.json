@@ -1,0 +1,28 @@
+{
+  "seo_title": "Outreach | Gearshift Robotics",
+  "page_heading": "Outreach",
+  "page_intro": "How we share robotics and STEM with our school and community.",
+  "sections": [
+    {
+      "_block": "events",
+      "visible": true,
+      "heading": "Outreach events",
+      "intro": ""
+    },
+    {
+      "_block": "gallery",
+      "visible": true,
+      "heading": "Photo gallery",
+      "intro": ""
+    },
+    {
+      "_block": "recruit",
+      "visible": true,
+      "heading": "Want to help with outreach?",
+      "body": "<p>Find out how you can get involved with Gearshift Robotics.</p>",
+      "button_label": "Learn about joining"
+    }
+  ],
+  "events": [],
+  "gallery": []
+}

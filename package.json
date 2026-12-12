@@ -1,0 +1,14 @@
+{
+  "name": "gearshift-robotics-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Gearshift Robotics, FIRST Tech Challenge Team 37419",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && python3 -m http.server 8080 --directory _site"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

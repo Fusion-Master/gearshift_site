@@ -1,0 +1,35 @@
+{
+  "seo_title": "Contact | Gearshift Robotics",
+  "page_heading": "Contact us",
+  "page_intro": "Questions, ideas, or want to support the team? We'd love to hear from you.",
+  "sections": [
+    {
+      "_block": "form",
+      "visible": true,
+      "heading": "Send us a message",
+      "success_message": "Thanks! Your message was sent. We'll get back to you soon."
+    },
+    {
+      "_block": "info",
+      "visible": true,
+      "heading": "Find us"
+    },
+    {
+      "_block": "support",
+      "visible": true,
+      "heading": "Support our team",
+      "body": "<p>Robotics takes parts, tools, and competition fees. If your business or organization would like to help a rookie team learn engineering, we'd love to talk.</p>",
+      "button_label": "Ask about sponsoring",
+      "sponsors_heading": "Thank you to our sponsors"
+    },
+    {
+      "_block": "recruit",
+      "visible": true,
+      "heading": "Joining Gearshift Robotics",
+      "body": "<p>On our team, students design, build, and program a robot for FIRST Tech Challenge. Members can learn mechanical design, CAD and 3D printing, programming, electrical wiring, documentation, and outreach.</p>",
+      "details": "",
+      "button_label": "Ask about joining"
+    }
+  ],
+  "sponsors": []
+}

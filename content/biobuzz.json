@@ -1,0 +1,151 @@
+{
+  "seo_title": "BIOBUZZ 2027 | Gearshift Robotics",
+  "page_heading": "BIOBUZZ 2027",
+  "page_intro": "Our 2026–2027 FIRST Tech Challenge season: the game, our robot, and how we're building it.",
+  "sections": [
+    {
+      "_block": "intro",
+      "visible": true,
+      "heading": "Season overview",
+      "overview": "",
+      "objectives": [],
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "_block": "robot",
+      "visible": true,
+      "heading": "Our robot",
+      "robot_name": "",
+      "description": "",
+      "drivetrain": "Mecanum",
+      "mechanisms": [],
+      "design_objectives": [],
+      "photos": []
+    },
+    {
+      "_block": "engineering",
+      "visible": true,
+      "heading": "Engineering and design",
+      "intro": "How we design, build, program, and test our robot. We'll add to this as the season goes on.",
+      "groups": [
+        {
+          "title": "Mechanical engineering",
+          "intro": "",
+          "topics": [
+            {
+              "title": "Drivetrain",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Mechanisms",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Structural design",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Materials",
+              "body": "",
+              "images": []
+            }
+          ]
+        },
+        {
+          "title": "CAD and prototyping",
+          "intro": "",
+          "topics": [
+            {
+              "title": "CAD models",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Design sketches",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Prototypes",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Design changes",
+              "body": "",
+              "images": []
+            }
+          ]
+        },
+        {
+          "title": "Programming",
+          "intro": "",
+          "topics": [
+            {
+              "title": "Programming language",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Software structure",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Autonomous",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "TeleOp controls",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Sensors",
+              "body": "",
+              "images": []
+            }
+          ]
+        },
+        {
+          "title": "Testing and iteration",
+          "intro": "",
+          "topics": [
+            {
+              "title": "Testing methods",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Problems we ran into",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Improvements",
+              "body": "",
+              "images": []
+            },
+            {
+              "title": "Lessons learned",
+              "body": "",
+              "images": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_block": "competition",
+      "visible": true,
+      "heading": "Competition experience",
+      "intro": "",
+      "entries": []
+    }
+  ]
+}

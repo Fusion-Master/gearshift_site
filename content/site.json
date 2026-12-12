@@ -1,0 +1,18 @@
+{
+  "team_name": "Gearshift Robotics",
+  "team_number": "37419",
+  "tagline": "Learning robotics, one gear at a time.",
+  "description": "Gearshift Robotics is FIRST Tech Challenge rookie team 37419 from Thomas Russell Middle School in Milpitas, California.",
+  "school": "Thomas Russell Middle School",
+  "location": "Milpitas, California",
+  "site_url": "https://gearshiftrobotics.com",
+  "email": "contact@gearshiftrobotics.com",
+  "season_name": "BIOBUZZ",
+  "season_years": "2026–2027",
+  "logo": "/media/general/gear-mark.png",
+  "logo_alt": "Gearshift Robotics logo",
+  "recruit_label": "Join the team",
+  "contact_form_endpoint": "https://formsubmit.co/ajax/contact@gearshiftrobotics.com",
+  "social": [],
+  "copyright_note": "FIRST® and FIRST Tech Challenge are registered trademarks of FIRST. This site is run by students on Gearshift Robotics."
+}

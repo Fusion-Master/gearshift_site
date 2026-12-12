@@ -1,0 +1,127 @@
+{
+  "seo_title": "Our Team | Gearshift Robotics",
+  "page_heading": "Our team",
+  "page_intro": "Gearshift Robotics has 10 student members working across hardware, software, and project management.",
+  "sections": [
+    {
+      "_block": "members",
+      "visible": true,
+      "heading": "Team members",
+      "intro": ""
+    },
+    {
+      "_block": "mentors",
+      "visible": true,
+      "heading": "Coaches and mentors",
+      "intro": "The adults who help guide and support our team."
+    },
+    {
+      "_block": "recruit",
+      "visible": true,
+      "heading": "Want to join us?",
+      "body": "<p>Find out how you can get involved with Gearshift Robotics.</p>",
+      "button_label": "Learn about joining"
+    }
+  ],
+  "members": [
+    {
+      "name": "Vihaan",
+      "role": "Hardware Team",
+      "department": "hardware",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Deetyam",
+      "role": "Software Team · Vision",
+      "department": "software",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Saharsh",
+      "role": "Hardware Team",
+      "department": "hardware",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Yuvansh",
+      "role": "Hardware Team",
+      "department": "hardware",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Hiya",
+      "role": "Software Team · Vision",
+      "department": "software",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Naysa",
+      "role": "Project Management + Software Team",
+      "department": "project",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Ishika",
+      "role": "Project Management + Software Team",
+      "department": "project",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Jyothis",
+      "role": "Software Team · Odometry",
+      "department": "software",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Suvigyan",
+      "role": "Software Team · Odometry",
+      "department": "software",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    },
+    {
+      "name": "Akshaj",
+      "role": "Software Team · Outtake",
+      "department": "software",
+      "description": "",
+      "photo": "",
+      "photo_alt": "",
+      "visible": true
+    }
+  ],
+  "mentors": [
+    {
+      "name": "",
+      "role": "Coach",
+      "description": "",
+      "photo": "",
+      "photo_alt": ""
+    }
+  ]
+}

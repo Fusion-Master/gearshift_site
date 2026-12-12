@@ -1,0 +1,118 @@
+{
+  "seo_title": "Gearshift Robotics | FTC Team 37419",
+  "sections": [
+    {
+      "_block": "hero",
+      "visible": true,
+      "eyebrow": "FIRST Tech Challenge · Team 37419",
+      "heading": "Gearshift Robotics",
+      "intro": "We're a rookie FIRST Tech Challenge team from Thomas Russell Middle School in Milpitas, California. This season we're designing, building, and programming our first competition robot — and learning as much as we can along the way.",
+      "image": "",
+      "image_alt": "",
+      "primary_label": "About us",
+      "secondary_label": "BIOBUZZ 2027"
+    },
+    {
+      "_block": "facts",
+      "visible": true,
+      "heading": "At a glance",
+      "items": [
+        {
+          "value": "37419",
+          "label": "FTC team number"
+        },
+        {
+          "value": "10",
+          "label": "Student members"
+        },
+        {
+          "value": "2026–27",
+          "label": "Rookie season"
+        },
+        {
+          "value": "Milpitas, CA",
+          "label": "Home base"
+        }
+      ]
+    },
+    {
+      "_block": "about",
+      "visible": true,
+      "heading": "Who we are",
+      "body": "<p>Gearshift Robotics is a rookie FIRST Tech Challenge team from Thomas Russell Middle School in Milpitas, California. FTC is a program where student teams design, build, and program a robot from scratch to take on a new game each season.</p><p>Our 10 members work across hardware, software, and project management. Our hardware team designs and builds the robot, our software team writes the code for vision, odometry, and the outtake, and our project managers keep everything organized and on schedule.</p><p>As a first-year team, we're learning something new at every meeting — including how to make mistakes and learn from them together.</p>",
+      "link_label": "Read more about us"
+    },
+    {
+      "_block": "season",
+      "visible": true,
+      "heading": "The 2026–2027 season: BIOBUZZ",
+      "body": "<p>BIOBUZZ is FIRST Tech Challenge's 2026–2027 game, and our first season of competition.</p>",
+      "engineering_intro": "<p>We're building a robot on a mecanum drivetrain. Follow our design, CAD, programming, and testing work on the season page.</p>",
+      "image": "",
+      "image_alt": "",
+      "link_label": "Explore the season"
+    },
+    {
+      "_block": "team_preview",
+      "visible": true,
+      "heading": "Meet the team",
+      "intro": "Ten students across hardware, software, and project management.",
+      "count": 4,
+      "link_label": "See the whole team"
+    },
+    {
+      "_block": "engineering",
+      "visible": true,
+      "heading": "How we build",
+      "intro": "Every part of our robot goes through the same loop: design, build, test, improve.",
+      "items": [
+        {
+          "title": "Mechanical design",
+          "body": "Designing the drivetrain and mechanisms that let our robot move and score.",
+          "image": "",
+          "image_alt": ""
+        },
+        {
+          "title": "Programming",
+          "body": "Writing code for vision, odometry, and the outtake, plus autonomous and driver-controlled play.",
+          "image": "",
+          "image_alt": ""
+        },
+        {
+          "title": "CAD and prototyping",
+          "body": "Modeling parts in CAD and 3D-printing prototypes before we build them for real.",
+          "image": "",
+          "image_alt": ""
+        },
+        {
+          "title": "Testing and iteration",
+          "body": "Running the robot, finding what breaks, and making it better.",
+          "image": "",
+          "image_alt": ""
+        }
+      ]
+    },
+    {
+      "_block": "outreach_preview",
+      "visible": true,
+      "heading": "In our community",
+      "intro": "We share what we're learning about STEM and robotics with our school and community.",
+      "count": 3,
+      "link_label": "See our outreach"
+    },
+    {
+      "_block": "news_preview",
+      "visible": true,
+      "heading": "Latest news",
+      "count": 3,
+      "link_label": "All news"
+    },
+    {
+      "_block": "recruit",
+      "visible": true,
+      "heading": "Interested in joining?",
+      "body": "<p>Want to learn how robots are built? Find out how you can get involved with Gearshift Robotics.</p>",
+      "button_label": "Learn about joining"
+    }
+  ]
+}
