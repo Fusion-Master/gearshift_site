@@ -176,7 +176,6 @@ a:hover { text-decoration-color: var(--accent); }
   .site-nav ul a { padding: 0.85rem 0.75rem; font-size: 1rem; }
   .site-nav ul a[aria-current="page"] { background: var(--surface-2); }
   .site-nav ul a[aria-current="page"]::after { left: 0; right: auto; top: 0.6rem; bottom: 0.6rem; width: 3px; height: auto; }
-  .nav-join { align-self: flex-start; }
 }
 @media (max-width: 420px) { .brand-name { font-size: 0.98rem; } }
 
@@ -421,3 +420,5 @@ a:hover { text-decoration-color: var(--accent); }
 .member-avatar { aspect-ratio: 16 / 9; display: grid; place-items: center; background: var(--tone-primary); border-bottom: 1px solid var(--border); }
 .member-avatar span { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--secondary); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 2rem; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 70%, transparent); }
 [data-theme="dark"] .member-avatar span { background: var(--primary); color: #062a30; }
+
+.form-status .status-link { display: inline-block; margin-top: 0.4rem; font-weight: 600; }

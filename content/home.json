@@ -106,13 +106,6 @@
       "heading": "Latest news",
       "count": 3,
       "link_label": "All news"
-    },
-    {
-      "_block": "recruit",
-      "visible": true,
-      "heading": "Interested in joining?",
-      "body": "<p>Want to learn how robots are built? Find out how you can get involved with Gearshift Robotics.</p>",
-      "button_label": "Learn about joining"
     }
   ]
 }

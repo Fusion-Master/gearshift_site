@@ -1,131 +1,83 @@
 # Gearshift Robotics website (FTC Team 37419)
 
-A fast, static team website hosted on **GitHub Pages**. Team admins edit it through **Pages CMS**, a free admin dashboard, so nobody needs to write code to update the site.
+The team website at **gearshiftrobotics.com**. It's a fast static site on **GitHub Pages**, with a Google Sites–style **visual editor** at **gearshiftrobotics.com/admin** so anyone on the team can update it without code.
 
 ## How it works
 
 ```
-Admin edits in Pages CMS ──save──▶ commit to this GitHub repo
-                                        │
-                     GitHub Actions runs build.mjs (about 1 minute)
-                                        │
-                     GitHub Pages publishes the new site on your domain
+Site editor (/admin) ──Save draft──▶ cms-draft branch   (not live)
+                     ──Publish────▶ main branch ──▶ GitHub Actions runs build.mjs ──▶ live site (~1 min)
 ```
 
-- **All content** (text, team members, news, outreach, photos) lives in `content/` and `media/`.
-- **`build.mjs`** turns that content into plain HTML. It has no dependencies and no secrets.
-- **`.pages.yml`** tells Pages CMS which fields to show in the admin dashboard.
-- **Nothing private is in the website code.** The contact form uses Formspree, and its form URL is meant to be public.
+- **Content** (text, team members, news, outreach, photos) lives in `content/*.json` and `media/`.
+- **`lib/render.mjs`** draws every page. The build and the editor's live preview use the same code, so the preview matches the real site.
+- **`build.mjs`** turns the content into plain HTML. It has no dependencies and no secrets.
+- **`admin/`** is the visual editor. **`.pages.yml`** configures Pages CMS, a backup form-style editor. Both edit the same files.
 
 ---
 
-## One-time setup (about 30 minutes)
+## Using the site editor
 
-### 1. Put the files in your GitHub repository
+1. Go to **gearshiftrobotics.com/admin** and sign in with the team access token (see below).
+2. Pick a page on the dashboard.
+3. Edit it:
+   - **Type over text.** Click any heading or paragraph on the page and type.
+   - **Replace a photo.** Click it, then choose **Upload new** or **Media library**.
+   - **Edit a whole section.** Click it to open its settings in the side panel: buttons, lists, team members, and so on.
+   - **Change the layout.** The **Sections** tab lets you drag sections or use the ↑ ↓ arrows to reorder them, the 👁 button to hide or show one, and **+ Add a section**.
+   - **Preview other screens.** The buttons at the top show the page on desktop, tablet, phone, or in dark mode.
+4. **Save draft** (or Cmd/Ctrl+S) keeps your work without putting it on the live site.
+5. **Publish** puts the draft live in about a minute.
 
-> ⚠️ Save the old site first. On GitHub, open your repo, click the branch menu, and create a branch called `old-site`. That keeps a copy of the current site.
+The status pill shows where you are: **Unsaved changes** → **Draft saved · not live yet** → **Published**. Unsaved edits are also kept in your browser, so a closed tab doesn't lose work.
 
-The easiest way is **GitHub Desktop** or the command line. Uploading through the GitHub website can skip the hidden files `.pages.yml` and `.github/`, and the site needs both.
+**News:** open **News** and choose **+ New post**. New posts start as drafts. Turn on **Show this post on the website**, then Publish.
 
-```bash
-git clone https://github.com/YOUR-ACCOUNT/YOUR-REPO.git
-cd YOUR-REPO
-git rm -r -q .                                # remove the old site (it's saved in old-site)
-# copy everything from this folder in, including .pages.yml, .github/ and .gitignore
-git add -A
-git commit -m "New Gearshift Robotics website"
-git push
-```
+**Team members, outreach events, gallery photos, sponsors:** click that section on the page. Its list appears in the side panel, where you can add, edit, reorder, or remove items.
 
-> If the old site had a `CNAME` file, you don't need it anymore. You'll set the domain in step 2.
+**Site settings** (dashboard tile): team name, logo, email, contact form key, and social links.
 
-### 2. Turn on GitHub Pages with GitHub Actions
+**Media library:** search, upload, **Replace image** (every page using it updates), or delete unused images. Uploads are resized automatically to load fast.
 
-1. In the repo, go to **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Under **Custom domain**, type your domain again (for example `www.yourdomain.org`) and click **Save**. Your DNS settings don't change.
-4. Check **Enforce HTTPS** once it becomes available.
-5. Go to the **Actions** tab. The **Deploy website** workflow should run and turn green. Your site is live.
+### The team access token (one-time setup)
 
-### 3. Set up the admin dashboard (Pages CMS)
+The editor signs in with a GitHub **fine-grained personal access token** that can only edit this one repository.
 
-1. Go to **https://app.pagescms.org** and sign in with the GitHub account that owns the repo.
-2. When asked, **install the Pages CMS GitHub App**, and give it access to this repository only.
-3. Open the repository. You should see **News**, **Website pages**, and **Site settings** in the sidebar.
+1. Sign in to GitHub with an account that can edit **Fusion-Master/gearshift_site**.
+2. Go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token** (direct link: https://github.com/settings/personal-access-tokens/new).
+3. Name it "Site editor" and pick an expiration date (for example, the end of the season).
+4. **Repository access → Only select repositories →** `gearshift_site`.
+5. **Repository permissions:** **Contents → Read and write**. Optionally add **Actions → Read-only**, which lets the editor tell you when the site is live.
+6. Click **Generate token** and copy it. Share it only with team admins, like a password.
 
-**Adding admins.** In Pages CMS, open **Collaborators → Invite collaborator** and enter an email address. Invited people don't need a GitHub account. For one shared team login, invite a team email address that your coach controls, and only share it with team admins.
+To **change the password**, delete the token on GitHub and make a new one. Anyone using the old token is signed out right away.
 
-### 4. Contact form (already set up with FormSubmit)
-
-GitHub Pages can't send email by itself, so the form sends messages through **FormSubmit** (formsubmit.co) to `contact@gearshiftrobotics.com`. There's no account to create.
-
-1. After the site is live, send a test message from the Contact page.
-2. The first time, FormSubmit emails `contact@gearshiftrobotics.com` an **activation link**. Click it. Messages are delivered after that.
-3. To change where messages go, edit **Site settings → Contact form endpoint** (`https://formsubmit.co/ajax/` + the email).
-
-Spam protection: a hidden "honeypot" field (`_honey`), a 30-second resend limit, and FormSubmit's own filtering.
-
-### 5. Fill in your real information
-
-In Pages CMS, go through this list:
-
-- [ ] **Site settings → Tagline** and **Social media links.**
-- [ ] **Our Team → Team members.** Add a photo and a one-line description for each of the 10 members.
-- [ ] **Our Team → Coaches and mentors.**
-- [ ] **Home → Hero → Team photo**, plus the other placeholder photos.
-- [ ] **About Us → Our story.** This section stays hidden until you write it.
-- [ ] **BIOBUZZ 2027.** Season overview, robot name, description, mechanisms, and engineering topics.
-- [ ] **Outreach → Outreach events** and **Gallery photos.**
-- [ ] **Contact → Joining the team → How to get involved.**
-
-Each blank spot shows a dashed "coming soon" placeholder on the site, never a fake photo or made-up fact.
+The token is stored only in the browser of whoever signs in. It is never in the website code. After 5 wrong tries, sign-in pauses for a minute.
 
 ---
 
-## Handy extras
+## Contact form
 
-- **Admin shortcut:** go to `yourdomain/admin/` to jump to the dashboard. It isn't linked anywhere on the site and is hidden from search engines. It's only a shortcut, though: sign-in protection comes from Pages CMS.
-- **Automatic content checks:** after each save, open the repo's **Actions** tab and click the latest run. Yellow warnings flag missing images, photos without descriptions, oversized photos, an incomplete email, or a contact form that isn't connected. Warnings never stop the site from publishing.
-- **Link previews:** when someone shares the site in a text message, Discord, or social media, the preview shows `assets/img/social-preview.png`. If you change the logo or tagline, replace that image with a new 1200 × 630 one.
-- **News feed (RSS):** `yourdomain/news/feed.xml` is created once **Website address** is set and at least one post is published.
-- **Sponsors:** sponsor logos appear on the Contact page only after you add them under **Contact → Sponsors**. Add confirmed sponsors only.
-- **Quick facts strip** under the home hero (**Home → At a glance**). Keep these facts true and up to date.
+GitHub Pages can't send email itself, so the form uses **Web3Forms**, which is free.
 
-## Everyday editing
+1. Find out which real inbox `contact@gearshiftrobotics.com` forwards to. That forwarding is set up at your domain registrar, under **Redirect Email** / **Email Forwarding**.
+2. Go to **https://web3forms.com**, enter **that real inbox's address**, and click **Create Access Key**. The key arrives by email.
+3. In the site editor, open **Site settings → Web3Forms access key**, paste the key, and **Publish**.
+4. Send a test message from the Contact page.
 
-| I want to… | Do this in Pages CMS |
-|---|---|
-| Post news | **News → Add entry**, write it, turn off **Draft**, then **Save** |
-| Save a news post without publishing | Leave **Draft** on and **Save** |
-| Hide a section | Open the page, find the section, turn off **Show this section on the website**, then **Save** |
-| Reorder sections | Open the page and move items up or down in **Page sections**, then **Save** |
-| Add or reorder team members | **Our Team → Team members** |
-| Add photos | Use any image field, or the **Media library** (PNG, JPG, WebP; 5 MB max) |
-
-**Important:** clicking **Save** publishes. Each save goes live on the website about 1 minute later. Pages CMS keeps unsaved work in your browser until you save.
-
-**Tips for photos:** resize photos to about 1600 px wide before uploading so pages load fast. Always fill in the "Image description" field. To replace a photo, choose a new image in the same field. Don't delete files from the media library while a page still uses them.
+If sending ever fails, visitors get a clear error and a one-click "Email us instead" link with their message already filled in, so nothing is lost. Until a Web3Forms key is set, the form falls back to FormSubmit, which needs a one-time activation link that it emails to `contact@gearshiftrobotics.com`.
 
 ---
 
-## What this setup does and doesn't do
+## Deployment (already set up)
 
-Your spec asked for some admin features that a free, static setup can't fully provide. Here's how each one is handled:
+- **Settings → Pages → Source:** GitHub Actions. **Custom domain:** `gearshiftrobotics.com`.
+- Every push to `main` runs `.github/workflows/deploy.yml`. Check the **Actions** tab for status and content warnings, such as missing photos, missing image descriptions, or oversized images.
+- The `cms-draft` branch holds unpublished drafts and is never deployed.
 
-| Spec item | This site |
-|---|---|
-| Shared admin login | Invite one shared team email in Pages CMS. Sign-in, password storage, and account security are handled by Pages CMS and GitHub, not by this site. |
-| Drafts | **News** posts have a real Draft switch. Page sections can be hidden. Other page edits go live when you save. |
-| Preview before publishing | **Not included.** Pages CMS has no preview. To review big changes first, an admin can make them on a separate branch in Pages CMS and merge later. |
-| Visual click-on-the-page editor | **Not included.** Editing is form-based (Pages CMS). |
-| Reorder sections and members | Yes, in Pages CMS lists. Layouts are fixed, so nothing can break the design. |
-| Create new pages | Not allowed, as the spec asks. The seven pages are fixed. |
-| Contact form → email | Yes, via Formspree. |
-| Image storage | Images are stored in the repo's `media/` folder (permanent, versioned). |
+## Backup editor: Pages CMS
 
-If the team later needs a true visual editor or preview, the next step would be a database-backed setup such as Supabase. That's more work to build and maintain.
-
----
+**app.pagescms.org** (sign in with GitHub) edits the same content with forms. It saves straight to `main`, so its edits go live right away. Use it if the visual editor ever has trouble.
 
 ## For developers
 
@@ -134,11 +86,7 @@ node build.mjs                                    # builds into _site/
 python3 -m http.server 8080 --directory _site     # preview at http://localhost:8080
 ```
 
-Node 20 or newer. No `npm install` needed.
-
-- Pages, sections, and their order come from `content/*.json`. Each page renderer lives in `build.mjs` (`HOME`, `ABOUT`, `TEAM`, …).
-- Styles: `assets/css/style.css` (brand colors at the top; light and dark themes use CSS variables).
-- If you add a field, add it to `.pages.yml` too so admins can edit it.
-- `BASE_PATH` is set automatically by the workflow, so the site also works at `username.github.io/repo-name` before the custom domain is connected.
-
-**Brand:** primary `#A4DDED` · secondary `#004953` · accent `#FF7A3D` · fonts Space Grotesk (headings, navigation) and Inter (body).
+- Node 20 or newer, and no `npm install` needed.
+- If you add a content field, add it to `.pages.yml` and `admin/schema.json` too. Both editors read their field lists from those files.
+- Brand: primary `#A4DDED`, secondary `#004953`, accent `#FF7A3D`. Fonts: Space Grotesk and Inter.
+- The previous site is saved on the `old-site` branch.

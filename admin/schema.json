@@ -1,0 +1,1776 @@
+{
+ "media": [
+  {
+   "name": "images",
+   "label": "Media library",
+   "input": "media",
+   "output": "/media",
+   "extensions": [
+    "png",
+    "jpg",
+    "jpeg",
+    "webp",
+    "svg"
+   ]
+  }
+ ],
+ "settings": {
+  "content": {
+   "merge": true
+  }
+ },
+ "content": [
+  {
+   "name": "news",
+   "label": "News",
+   "type": "collection",
+   "path": "content/news",
+   "format": "json",
+   "filename": "{year}-{month}-{day}-{primary}.json",
+   "view": {
+    "fields": [
+     "title",
+     "date",
+     "draft"
+    ],
+    "primary": "title",
+    "sort": [
+     "date",
+     "title"
+    ],
+    "default": {
+     "sort": "date",
+     "order": "desc"
+    }
+   },
+   "fields": [
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "date",
+     "label": "Publication date",
+     "type": "date",
+     "options": {
+      "format": "yyyy-MM-dd"
+     },
+     "required": true
+    },
+    {
+     "name": "draft",
+     "label": "Draft (hidden from the website)",
+     "type": "boolean",
+     "default": true,
+     "description": "Turn this off and save to publish the post."
+    },
+    {
+     "name": "description",
+     "label": "Short description",
+     "type": "text",
+     "description": "Shown on the news list and home page."
+    },
+    {
+     "name": "image",
+     "label": "Featured image (optional)",
+     "type": "image",
+     "options": {
+      "path": "media/news",
+      "maxsize": "5MB"
+     }
+    },
+    {
+     "name": "image_alt",
+     "label": "Image description (alt text)",
+     "type": "string",
+     "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+    },
+    {
+     "name": "body",
+     "label": "Article",
+     "type": "rich-text",
+     "options": {
+      "format": "html"
+     }
+    }
+   ]
+  },
+  {
+   "name": "pages",
+   "label": "Website pages",
+   "type": "group",
+   "items": [
+    {
+     "name": "home",
+     "label": "Home",
+     "type": "file",
+     "path": "content/home.json",
+     "fields": [
+      {
+       "name": "seo_title",
+       "label": "Browser tab title",
+       "type": "string"
+      },
+      {
+       "name": "sections",
+       "label": "Page sections",
+       "type": "block",
+       "description": "Drag sections or use the arrows to change their order on the page. Turn off 'Show this section' to hide one.",
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{index}. {heading}"
+        }
+       },
+       "blocks": [
+        {
+         "name": "hero",
+         "label": "Hero (top of page)",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "eyebrow",
+           "label": "Small label above the heading",
+           "type": "string"
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          },
+          {
+           "name": "image",
+           "label": "Team photo",
+           "type": "image",
+           "options": {
+            "path": "media/general",
+            "maxsize": "5MB"
+           }
+          },
+          {
+           "name": "image_alt",
+           "label": "Image description (alt text)",
+           "type": "string",
+           "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+          },
+          {
+           "name": "primary_label",
+           "label": "'About us' button label",
+           "type": "string"
+          },
+          {
+           "name": "secondary_label",
+           "label": "'BIOBUZZ' button label",
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "name": "facts",
+         "label": "At a glance (quick facts)",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading (for screen readers)",
+           "type": "string"
+          },
+          {
+           "name": "items",
+           "label": "Facts",
+           "type": "object",
+           "fields": [
+            {
+             "name": "value",
+             "label": "Big number or word",
+             "type": "string",
+             "description": "Only use confirmed facts."
+            },
+            {
+             "name": "label",
+             "label": "Label",
+             "type": "string"
+            }
+           ],
+           "list": {
+            "collapsible": {
+             "collapsed": true,
+             "summary": "{value} {label}"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "about",
+         "label": "About the team",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "body",
+           "label": "Text",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           }
+          },
+          {
+           "name": "link_label",
+           "label": "Link label",
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "name": "season",
+         "label": "Current season",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "body",
+           "label": "Season description",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           }
+          },
+          {
+           "name": "engineering_intro",
+           "label": "Engineering introduction",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           }
+          },
+          {
+           "name": "image",
+           "label": "Robot photo or render",
+           "type": "image",
+           "options": {
+            "path": "media/robot",
+            "maxsize": "5MB"
+           }
+          },
+          {
+           "name": "image_alt",
+           "label": "Image description (alt text)",
+           "type": "string",
+           "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+          },
+          {
+           "name": "link_label",
+           "label": "Button label",
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "name": "team_preview",
+         "label": "Meet the team",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          },
+          {
+           "name": "count",
+           "label": "How many members to show",
+           "type": "number",
+           "default": 4
+          },
+          {
+           "name": "link_label",
+           "label": "Link label",
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "name": "engineering",
+         "label": "Engineering highlights",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          },
+          {
+           "name": "items",
+           "label": "Highlights",
+           "type": "object",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Title",
+             "type": "string"
+            },
+            {
+             "name": "body",
+             "label": "Description",
+             "type": "text"
+            },
+            {
+             "name": "image",
+             "label": "Photo",
+             "type": "image",
+             "options": {
+              "path": "media/robot",
+              "maxsize": "5MB"
+             }
+            },
+            {
+             "name": "image_alt",
+             "label": "Image description (alt text)",
+             "type": "string",
+             "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+            }
+           ],
+           "list": {
+            "collapsible": {
+             "collapsed": true,
+             "summary": "{title}"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "outreach_preview",
+         "label": "Outreach preview",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          },
+          {
+           "name": "count",
+           "label": "How many events to show",
+           "type": "number",
+           "default": 3
+          },
+          {
+           "name": "link_label",
+           "label": "Link label",
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "name": "news_preview",
+         "label": "Latest news",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "count",
+           "label": "How many posts to show",
+           "type": "number",
+           "default": 3
+          },
+          {
+           "name": "link_label",
+           "label": "Link label",
+           "type": "string"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "about",
+     "label": "About Us",
+     "type": "file",
+     "path": "content/about.json",
+     "fields": [
+      {
+       "name": "seo_title",
+       "label": "Browser tab title",
+       "type": "string",
+       "description": "Shown in the browser tab and in search results."
+      },
+      {
+       "name": "page_heading",
+       "label": "Page heading",
+       "type": "string"
+      },
+      {
+       "name": "page_intro",
+       "label": "Page introduction",
+       "type": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Page sections",
+       "type": "block",
+       "description": "Drag sections or use the arrows to change their order on the page. Turn off 'Show this section' to hide one.",
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{index}. {heading}"
+        }
+       },
+       "blocks": [
+        {
+         "name": "story",
+         "label": "Our story",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "body",
+           "label": "Story",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           },
+           "description": "This section stays hidden on the website until you write something here."
+          },
+          {
+           "name": "image",
+           "label": "Photo (optional)",
+           "type": "image",
+           "options": {
+            "path": "media/general",
+            "maxsize": "5MB"
+           }
+          },
+          {
+           "name": "image_alt",
+           "label": "Image description (alt text)",
+           "type": "string",
+           "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+          }
+         ]
+        },
+        {
+         "name": "mission",
+         "label": "Our mission",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "statement",
+           "label": "Mission statement",
+           "type": "string"
+          },
+          {
+           "name": "supporting",
+           "label": "Supporting sentence",
+           "type": "text"
+          }
+         ]
+        },
+        {
+         "name": "values",
+         "label": "Our values",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "items",
+           "label": "Values",
+           "type": "object",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Value",
+             "type": "string"
+            },
+            {
+             "name": "description",
+             "label": "Short description",
+             "type": "text"
+            }
+           ],
+           "list": {
+            "collapsible": {
+             "collapsed": true,
+             "summary": "{title}"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "ftc",
+         "label": "What is FTC?",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "body",
+           "label": "Text",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           }
+          },
+          {
+           "name": "link_label",
+           "label": "Link label",
+           "type": "string"
+          },
+          {
+           "name": "link_url",
+           "label": "Link URL",
+           "type": "string"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "team",
+     "label": "Our Team",
+     "type": "file",
+     "path": "content/team.json",
+     "fields": [
+      {
+       "name": "seo_title",
+       "label": "Browser tab title",
+       "type": "string",
+       "description": "Shown in the browser tab and in search results."
+      },
+      {
+       "name": "page_heading",
+       "label": "Page heading",
+       "type": "string"
+      },
+      {
+       "name": "page_intro",
+       "label": "Page introduction",
+       "type": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Page sections",
+       "type": "block",
+       "description": "Drag sections or use the arrows to change their order on the page. Turn off 'Show this section' to hide one.",
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{index}. {heading}"
+        }
+       },
+       "blocks": [
+        {
+         "name": "members",
+         "label": "Team members",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          }
+         ]
+        },
+        {
+         "name": "mentors",
+         "label": "Coaches and mentors",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "members",
+       "label": "Team members",
+       "type": "object",
+       "fields": [
+        {
+         "name": "name",
+         "label": "Name",
+         "type": "string"
+        },
+        {
+         "name": "role",
+         "label": "Role",
+         "type": "string"
+        },
+        {
+         "name": "department",
+         "label": "Department",
+         "type": "select",
+         "options": {
+          "values": [
+           {
+            "value": "leadership",
+            "label": "Leadership"
+           },
+           {
+            "value": "project",
+            "label": "Project Management"
+           },
+           {
+            "value": "hardware",
+            "label": "Hardware Team"
+           },
+           {
+            "value": "software",
+            "label": "Software Team"
+           },
+           {
+            "value": "mechanical",
+            "label": "Mechanical Engineering"
+           },
+           {
+            "value": "programming",
+            "label": "Programming"
+           },
+           {
+            "value": "cad",
+            "label": "CAD and Design"
+           },
+           {
+            "value": "electrical",
+            "label": "Electrical"
+           },
+           {
+            "value": "documentation",
+            "label": "Documentation"
+           },
+           {
+            "value": "outreach",
+            "label": "Outreach"
+           },
+           {
+            "value": "business",
+            "label": "Business and Sponsorship"
+           },
+           {
+            "value": "unassigned",
+            "label": "No department yet"
+           }
+          ]
+         }
+        },
+        {
+         "name": "description",
+         "label": "Short description",
+         "type": "text",
+         "description": "One or two sentences."
+        },
+        {
+         "name": "photo",
+         "label": "Photo",
+         "type": "image",
+         "description": "Square photos look best.",
+         "options": {
+          "path": "media/team",
+          "maxsize": "5MB"
+         }
+        },
+        {
+         "name": "photo_alt",
+         "label": "Image description (alt text)",
+         "type": "string",
+         "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+        },
+        {
+         "name": "visible",
+         "label": "Show on website",
+         "type": "boolean",
+         "default": true
+        }
+       ],
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{name} — {role}"
+        }
+       }
+      },
+      {
+       "name": "mentors",
+       "label": "Coaches and mentors",
+       "type": "object",
+       "fields": [
+        {
+         "name": "name",
+         "label": "Name",
+         "type": "string"
+        },
+        {
+         "name": "role",
+         "label": "Role",
+         "type": "string"
+        },
+        {
+         "name": "description",
+         "label": "Short description",
+         "type": "text",
+         "description": "One or two sentences."
+        },
+        {
+         "name": "photo",
+         "label": "Photo",
+         "type": "image",
+         "description": "Square photos look best.",
+         "options": {
+          "path": "media/team",
+          "maxsize": "5MB"
+         }
+        },
+        {
+         "name": "photo_alt",
+         "label": "Image description (alt text)",
+         "type": "string",
+         "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+        },
+        {
+         "name": "visible",
+         "label": "Show on website",
+         "type": "boolean",
+         "default": true
+        }
+       ],
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{name} — {role}"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "biobuzz",
+     "label": "BIOBUZZ 2027",
+     "type": "file",
+     "path": "content/biobuzz.json",
+     "fields": [
+      {
+       "name": "seo_title",
+       "label": "Browser tab title",
+       "type": "string",
+       "description": "Shown in the browser tab and in search results."
+      },
+      {
+       "name": "page_heading",
+       "label": "Page heading",
+       "type": "string"
+      },
+      {
+       "name": "page_intro",
+       "label": "Page introduction",
+       "type": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Page sections",
+       "type": "block",
+       "description": "Drag sections or use the arrows to change their order on the page. Turn off 'Show this section' to hide one.",
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{index}. {heading}"
+        }
+       },
+       "blocks": [
+        {
+         "name": "intro",
+         "label": "Season introduction",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "overview",
+           "label": "Season overview",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           }
+          },
+          {
+           "name": "objectives",
+           "label": "Team objectives",
+           "type": "string",
+           "list": true
+          },
+          {
+           "name": "image",
+           "label": "Season photo or graphic",
+           "type": "image",
+           "options": {
+            "path": "media/robot",
+            "maxsize": "5MB"
+           }
+          },
+          {
+           "name": "image_alt",
+           "label": "Image description (alt text)",
+           "type": "string",
+           "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+          }
+         ]
+        },
+        {
+         "name": "robot",
+         "label": "Robot overview",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Small label",
+           "type": "string"
+          },
+          {
+           "name": "robot_name",
+           "label": "Robot name",
+           "type": "string"
+          },
+          {
+           "name": "description",
+           "label": "Robot description",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           }
+          },
+          {
+           "name": "drivetrain",
+           "label": "Drivetrain",
+           "type": "string"
+          },
+          {
+           "name": "mechanisms",
+           "label": "Main mechanisms",
+           "type": "object",
+           "fields": [
+            {
+             "name": "name",
+             "label": "Mechanism",
+             "type": "string"
+            },
+            {
+             "name": "description",
+             "label": "Description",
+             "type": "rich-text",
+             "options": {
+              "format": "html"
+             }
+            }
+           ],
+           "list": {
+            "collapsible": {
+             "collapsed": true,
+             "summary": "{name}"
+            }
+           }
+          },
+          {
+           "name": "design_objectives",
+           "label": "Design objectives",
+           "type": "string",
+           "list": true
+          },
+          {
+           "name": "photos",
+           "label": "Robot photos (the first one is the main photo)",
+           "type": "object",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "type": "image",
+             "options": {
+              "path": "media/robot",
+              "maxsize": "5MB"
+             }
+            },
+            {
+             "name": "alt",
+             "label": "Image description (alt text)",
+             "type": "string",
+             "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+            },
+            {
+             "name": "caption",
+             "label": "Caption",
+             "type": "string"
+            }
+           ],
+           "list": {
+            "collapsible": {
+             "collapsed": true,
+             "summary": "{caption}"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "engineering",
+         "label": "Engineering and design",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          },
+          {
+           "name": "groups",
+           "label": "Engineering areas",
+           "type": "object",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Area",
+             "type": "string"
+            },
+            {
+             "name": "intro",
+             "label": "Area introduction",
+             "type": "rich-text",
+             "options": {
+              "format": "html"
+             }
+            },
+            {
+             "name": "topics",
+             "label": "Topics",
+             "type": "object",
+             "fields": [
+              {
+               "name": "title",
+               "label": "Topic",
+               "type": "string"
+              },
+              {
+               "name": "body",
+               "label": "Documentation",
+               "type": "rich-text",
+               "options": {
+                "format": "html"
+               }
+              },
+              {
+               "name": "images",
+               "label": "Photos, CAD screenshots, sketches",
+               "type": "object",
+               "fields": [
+                {
+                 "name": "image",
+                 "label": "Photo",
+                 "type": "image",
+                 "options": {
+                  "path": "media/robot",
+                  "maxsize": "5MB"
+                 }
+                },
+                {
+                 "name": "alt",
+                 "label": "Image description (alt text)",
+                 "type": "string",
+                 "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+                },
+                {
+                 "name": "caption",
+                 "label": "Caption",
+                 "type": "string"
+                }
+               ],
+               "list": {
+                "collapsible": {
+                 "collapsed": true,
+                 "summary": "{caption}"
+                }
+               }
+              }
+             ],
+             "list": {
+              "collapsible": {
+               "collapsed": true,
+               "summary": "{title}"
+              }
+             }
+            }
+           ],
+           "list": {
+            "collapsible": {
+             "collapsed": true,
+             "summary": "{title}"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "competition",
+         "label": "Competition experience",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          },
+          {
+           "name": "entries",
+           "label": "Competitions",
+           "type": "object",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Event name",
+             "type": "string"
+            },
+            {
+             "name": "date",
+             "label": "Date",
+             "type": "date",
+             "options": {
+              "format": "yyyy-MM-dd"
+             }
+            },
+            {
+             "name": "summary",
+             "label": "Summary and team experience",
+             "type": "rich-text",
+             "options": {
+              "format": "html"
+             }
+            },
+            {
+             "name": "video_url",
+             "label": "Video link (optional)",
+             "type": "string"
+            },
+            {
+             "name": "photos",
+             "label": "Photos",
+             "type": "object",
+             "fields": [
+              {
+               "name": "image",
+               "label": "Photo",
+               "type": "image",
+               "options": {
+                "path": "media/general",
+                "maxsize": "5MB"
+               }
+              },
+              {
+               "name": "alt",
+               "label": "Image description (alt text)",
+               "type": "string",
+               "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+              },
+              {
+               "name": "caption",
+               "label": "Caption",
+               "type": "string"
+              }
+             ],
+             "list": {
+              "collapsible": {
+               "collapsed": true,
+               "summary": "{caption}"
+              }
+             }
+            }
+           ],
+           "list": {
+            "collapsible": {
+             "collapsed": true,
+             "summary": "{title}"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "outreach",
+     "label": "Outreach",
+     "type": "file",
+     "path": "content/outreach.json",
+     "fields": [
+      {
+       "name": "seo_title",
+       "label": "Browser tab title",
+       "type": "string",
+       "description": "Shown in the browser tab and in search results."
+      },
+      {
+       "name": "page_heading",
+       "label": "Page heading",
+       "type": "string"
+      },
+      {
+       "name": "page_intro",
+       "label": "Page introduction",
+       "type": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Page sections",
+       "type": "block",
+       "description": "Drag sections or use the arrows to change their order on the page. Turn off 'Show this section' to hide one.",
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{index}. {heading}"
+        }
+       },
+       "blocks": [
+        {
+         "name": "events",
+         "label": "Outreach events",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          }
+         ]
+        },
+        {
+         "name": "gallery",
+         "label": "Photo gallery",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "intro",
+           "label": "Introduction",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "events",
+       "label": "Outreach events",
+       "type": "object",
+       "fields": [
+        {
+         "name": "title",
+         "label": "Event title",
+         "type": "string"
+        },
+        {
+         "name": "date",
+         "label": "Date",
+         "type": "date",
+         "options": {
+          "format": "yyyy-MM-dd"
+         }
+        },
+        {
+         "name": "location",
+         "label": "Location (optional)",
+         "type": "string"
+        },
+        {
+         "name": "description",
+         "label": "Description",
+         "type": "rich-text",
+         "options": {
+          "format": "html"
+         }
+        },
+        {
+         "name": "image",
+         "label": "Photo",
+         "type": "image",
+         "options": {
+          "path": "media/outreach",
+          "maxsize": "5MB"
+         }
+        },
+        {
+         "name": "image_alt",
+         "label": "Image description (alt text)",
+         "type": "string",
+         "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+        },
+        {
+         "name": "visible",
+         "label": "Show on website",
+         "type": "boolean",
+         "default": true
+        }
+       ],
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{title}"
+        }
+       }
+      },
+      {
+       "name": "gallery",
+       "label": "Gallery photos",
+       "type": "object",
+       "fields": [
+        {
+         "name": "image",
+         "label": "Photo",
+         "type": "image",
+         "options": {
+          "path": "media/outreach",
+          "maxsize": "5MB"
+         }
+        },
+        {
+         "name": "alt",
+         "label": "Image description (alt text)",
+         "type": "string",
+         "description": "Describe the photo for people using screen readers, e.g. 'Three team members testing the robot'."
+        },
+        {
+         "name": "caption",
+         "label": "Caption",
+         "type": "string"
+        }
+       ],
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{caption}"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "contact",
+     "label": "Contact",
+     "type": "file",
+     "path": "content/contact.json",
+     "fields": [
+      {
+       "name": "seo_title",
+       "label": "Browser tab title",
+       "type": "string",
+       "description": "Shown in the browser tab and in search results."
+      },
+      {
+       "name": "page_heading",
+       "label": "Page heading",
+       "type": "string"
+      },
+      {
+       "name": "page_intro",
+       "label": "Page introduction",
+       "type": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Page sections",
+       "type": "block",
+       "description": "Drag sections or use the arrows to change their order on the page. Turn off 'Show this section' to hide one.",
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{index}. {heading}"
+        }
+       },
+       "blocks": [
+        {
+         "name": "form",
+         "label": "Contact form",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "success_message",
+           "label": "Message shown after sending",
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "name": "info",
+         "label": "Contact details",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          }
+         ]
+        },
+        {
+         "name": "support",
+         "label": "Support / sponsorship",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "body",
+           "label": "Text",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           }
+          },
+          {
+           "name": "button_label",
+           "label": "Button label",
+           "type": "string"
+          },
+          {
+           "name": "sponsors_heading",
+           "label": "Heading above sponsor logos",
+           "type": "string",
+           "description": "Logos only appear once you add sponsors (listed below the sections)."
+          }
+         ]
+        },
+        {
+         "name": "recruit",
+         "label": "Joining the team",
+         "fields": [
+          {
+           "name": "visible",
+           "label": "Show this section on the website",
+           "type": "boolean",
+           "default": true,
+           "description": "Turn off to hide the section without deleting it."
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "type": "string"
+          },
+          {
+           "name": "body",
+           "label": "What the team does and what you can learn",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           }
+          },
+          {
+           "name": "details",
+           "label": "How to get involved",
+           "type": "rich-text",
+           "options": {
+            "format": "html"
+           },
+           "description": "Add real recruitment info here. Don't list deadlines or requirements unless they're confirmed."
+          },
+          {
+           "name": "button_label",
+           "label": "Button label",
+           "type": "string"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "sponsors",
+       "label": "Sponsors",
+       "type": "object",
+       "fields": [
+        {
+         "name": "name",
+         "label": "Sponsor name",
+         "type": "string"
+        },
+        {
+         "name": "logo",
+         "label": "Logo (optional)",
+         "type": "image",
+         "options": {
+          "path": "media/general",
+          "maxsize": "5MB"
+         }
+        },
+        {
+         "name": "url",
+         "label": "Website (optional)",
+         "type": "string"
+        },
+        {
+         "name": "visible",
+         "label": "Show on website",
+         "type": "boolean",
+         "default": true
+        }
+       ],
+       "description": "Only add confirmed sponsors.",
+       "list": {
+        "collapsible": {
+         "collapsed": true,
+         "summary": "{name}"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "site",
+   "label": "Site settings",
+   "type": "file",
+   "path": "content/site.json",
+   "fields": [
+    {
+     "name": "team_name",
+     "label": "Team name",
+     "type": "string"
+    },
+    {
+     "name": "team_number",
+     "label": "FTC team number",
+     "type": "string"
+    },
+    {
+     "name": "tagline",
+     "label": "Tagline",
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "label": "Site description",
+     "type": "text",
+     "description": "Used by search engines and link previews."
+    },
+    {
+     "name": "school",
+     "label": "School",
+     "type": "string"
+    },
+    {
+     "name": "location",
+     "label": "Location",
+     "type": "string"
+    },
+    {
+     "name": "site_url",
+     "label": "Website address",
+     "type": "string",
+     "description": "Full address, e.g. https://www.example.org. Used for search engine files."
+    },
+    {
+     "name": "email",
+     "label": "Contact email",
+     "type": "string"
+    },
+    {
+     "name": "season_name",
+     "label": "Season name",
+     "type": "string"
+    },
+    {
+     "name": "season_years",
+     "label": "Season years",
+     "type": "string"
+    },
+    {
+     "name": "logo",
+     "label": "Logo",
+     "type": "image",
+     "options": {
+      "path": "media/general",
+      "maxsize": "5MB"
+     }
+    },
+    {
+     "name": "logo_alt",
+     "label": "Logo description",
+     "type": "string"
+    },
+    {
+     "name": "web3forms_key",
+     "label": "Web3Forms access key",
+     "type": "string",
+     "description": "Get a free key at web3forms.com using the inbox that should receive messages. When set, the contact form sends through Web3Forms."
+    },
+    {
+     "name": "contact_form_endpoint",
+     "label": "Backup form endpoint (only used without a Web3Forms key)",
+     "type": "string",
+     "description": "Where contact form messages are sent. Currently FormSubmit: https://formsubmit.co/ajax/ followed by the team email."
+    },
+    {
+     "name": "social",
+     "label": "Social media links",
+     "type": "object",
+     "fields": [
+      {
+       "name": "platform",
+       "label": "Platform name",
+       "type": "string"
+      },
+      {
+       "name": "url",
+       "label": "Link",
+       "type": "string"
+      }
+     ],
+     "list": {
+      "collapsible": {
+       "collapsed": true,
+       "summary": "{platform}"
+      }
+     }
+    },
+    {
+     "name": "copyright_note",
+     "label": "Footer note",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

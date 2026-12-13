@@ -14,13 +14,6 @@
       "visible": true,
       "heading": "Coaches and mentors",
       "intro": "The adults who help guide and support our team."
-    },
-    {
-      "_block": "recruit",
-      "visible": true,
-      "heading": "Want to join us?",
-      "body": "<p>Find out how you can get involved with Gearshift Robotics.</p>",
-      "button_label": "Learn about joining"
     }
   ],
   "members": [

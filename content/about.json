@@ -23,12 +23,30 @@
       "visible": true,
       "heading": "Our values",
       "items": [
-        { "title": "Innovation", "description": "Trying new ideas, even when we're not sure they'll work." },
-        { "title": "Collaboration", "description": "Building the robot together and sharing what we know." },
-        { "title": "Creativity", "description": "Looking for more than one way to solve a problem." },
-        { "title": "Perseverance", "description": "Sticking with a problem when the first, second, or third attempt fails." },
-        { "title": "Continuous learning", "description": "Treating every mistake as something to learn from." },
-        { "title": "Gracious Professionalism", "description": "Competing hard while treating every team with kindness and respect." }
+        {
+          "title": "Innovation",
+          "description": "Trying new ideas, even when we're not sure they'll work."
+        },
+        {
+          "title": "Collaboration",
+          "description": "Building the robot together and sharing what we know."
+        },
+        {
+          "title": "Creativity",
+          "description": "Looking for more than one way to solve a problem."
+        },
+        {
+          "title": "Perseverance",
+          "description": "Sticking with a problem when the first, second, or third attempt fails."
+        },
+        {
+          "title": "Continuous learning",
+          "description": "Treating every mistake as something to learn from."
+        },
+        {
+          "title": "Gracious Professionalism",
+          "description": "Competing hard while treating every team with kindness and respect."
+        }
       ]
     },
     {
@@ -38,13 +56,6 @@
       "body": "<p>FIRST Tech Challenge (FTC) is a robotics program run by FIRST for students in grades 7–12. Every September, FIRST reveals a new game. Teams then have a few months to design, build, and program a robot that can play it.</p><p>At competitions, teams play matches in alliances with other teams. Each match starts with an autonomous period, when robots run on pre-written code with no drivers, followed by a driver-controlled period. Teams are also judged on their engineering process, outreach, and teamwork, not just how they do in matches.</p>",
       "link_label": "Learn more at firstinspires.org",
       "link_url": "https://www.firstinspires.org/robotics/ftc"
-    },
-    {
-      "_block": "recruit",
-      "visible": true,
-      "heading": "Want to be part of it?",
-      "body": "<p>Find out how you can get involved with Gearshift Robotics.</p>",
-      "button_label": "Learn about joining"
     }
   ]
 }

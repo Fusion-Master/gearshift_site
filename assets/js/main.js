@@ -127,54 +127,87 @@
     });
 
     var lastSent = 0;
+    function setStatus(kind, text, fallback) {
+      status.className = "form-status" + (kind ? " is-" + kind : "");
+      status.textContent = text || "";
+      if (fallback) {
+        var a = document.createElement("a");
+        a.href = fallback;
+        a.className = "status-link";
+        a.textContent = "Email us instead (your message is filled in)";
+        status.appendChild(document.createElement("br"));
+        status.appendChild(a);
+      }
+    }
+    function mailtoFor(d) {
+      var to = form.getAttribute("data-email");
+      if (!to) return "";
+      return "mailto:" + to + "?subject=" + encodeURIComponent(d.subject || "Message from the website") +
+        "&body=" + encodeURIComponent((d.message || "") + "\n\n— " + (d.name || "") + " (" + (d.email || "") + ")");
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      status.className = "form-status";
-      status.textContent = "";
+      setStatus("", "");
       var firstBad = null;
       Object.keys(rules).forEach(function (name) {
         var input = form.elements[name];
         if (input && !check(input) && !firstBad) firstBad = input;
       });
       if (firstBad) {
-        status.className = "form-status is-error";
-        status.textContent = "Please fix the highlighted fields.";
+        setStatus("error", "Please fix the highlighted fields.");
         firstBad.focus();
         return;
       }
-      if (form.elements._honey && form.elements._honey.value) return; // spam bot filled the hidden field
+      if (form.elements.botcheck && form.elements.botcheck.value) return; // a spam bot filled the hidden field
+      var d = {
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim(),
+        subject: form.elements.subject.value.trim(),
+        message: form.elements.message.value.trim()
+      };
       if (Date.now() - lastSent < 30000) {
-        status.className = "form-status is-error";
-        status.textContent = "You just sent a message. Please wait a moment before sending another.";
+        setStatus("error", "You just sent a message. Please wait a moment before sending another.");
         return;
       }
+      var team = form.getAttribute("data-team") || "Website";
+      var key = form.getAttribute("data-web3forms-key");
       var endpoint = form.getAttribute("data-endpoint");
-      if (!endpoint) {
-        status.className = "form-status is-error";
-        status.textContent = "The contact form isn't connected yet. Please email us directly instead.";
+      var req;
+      if (key) {
+        req = { url: "https://api.web3forms.com/submit", body: {
+          access_key: key, name: d.name, email: d.email, replyto: d.email,
+          subject: team + " website: " + d.subject, message: d.message, from_name: team + " website" } };
+      } else if (endpoint) {
+        req = { url: endpoint, body: { name: d.name, email: d.email, subject: d.subject, message: d.message,
+          _subject: team + " website: " + d.subject, _replyto: d.email, _template: "table", _captcha: "false" } };
+      } else {
+        setStatus("error", "The contact form isn't connected yet.", mailtoFor(d));
         return;
       }
       submit.disabled = true;
       submit.textContent = "Sending…";
-      var data = {};
-      new FormData(form).forEach(function (v, k) { data[k] = v; });
-      data._subject = "Website message: " + (data.subject || "");
-      data._template = "table";
-      fetch(endpoint, { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "application/json", Accept: "application/json" } })
+      fetch(req.url, { method: "POST", body: JSON.stringify(req.body), headers: { "Content-Type": "application/json", Accept: "application/json" } })
         .then(function (res) {
-          if (!res.ok) throw new Error("Request failed");
-          return res.json().catch(function () { return {}; });
+          return res.json().catch(function () { return {}; }).then(function (body) { return { ok: res.ok, body: body || {} }; });
         })
-        .then(function (body) {
-          if (body && (body.success === false || body.success === "false")) throw new Error(body.message || "Rejected");
+        .then(function (r) {
+          var ok = r.ok && r.body.success !== false && r.body.success !== "false";
+          if (!ok) {
+            var msg = String(r.body.message || r.body.error || "");
+            var err = new Error(msg || "Request failed");
+            err.activation = /activat/i.test(msg);
+            throw err;
+          }
           lastSent = Date.now();
           form.reset();
-          status.className = "form-status is-success";
-          status.textContent = form.getAttribute("data-success");
+          setStatus("success", form.getAttribute("data-success"));
         })
-        .catch(function () {
-          status.className = "form-status is-error";
-          status.textContent = "Sorry, your message couldn't be sent. Please try again, or email us directly.";
+        .catch(function (err) {
+          var text = err && err.activation
+            ? "Our contact form is waiting to be activated, so your message wasn't sent yet."
+            : "Sorry, your message couldn't be sent" + (err && err.message && err.message !== "Request failed" && err.message !== "Failed to fetch" ? " (" + err.message + ")" : "") + ".";
+          setStatus("error", text, mailtoFor(d));
         })
         .finally(function () {
           submit.disabled = false;

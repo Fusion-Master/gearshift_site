@@ -274,22 +274,6 @@ content:
         - name: link_label
           label: Link label
           type: string
-      - &id002
-        name: recruit
-        label: Join the team banner
-        fields:
-        - *id001
-        - name: heading
-          label: Heading
-          type: string
-        - name: body
-          label: Text
-          type: rich-text
-          options:
-            format: html
-        - name: button_label
-          label: Button label
-          type: string
   - name: about
     label: About Us
     type: file
@@ -390,7 +374,6 @@ content:
         - name: link_url
           label: Link URL
           type: string
-      - *id002
   - name: team
     label: Our Team
     type: file
@@ -436,7 +419,6 @@ content:
         - name: intro
           label: Introduction
           type: text
-      - *id002
     - name: members
       label: Team members
       type: object
@@ -805,7 +787,6 @@ content:
         - name: intro
           label: Introduction
           type: text
-      - *id002
     - name: events
       label: Outreach events
       type: object
@@ -1018,11 +999,13 @@ content:
   - name: logo_alt
     label: Logo description
     type: string
-  - name: recruit_label
-    label: '''Join the team'' button label'
+  - name: web3forms_key
+    label: Web3Forms access key
     type: string
+    description: Get a free key at web3forms.com using the inbox that should receive messages. When set, the contact form
+      sends through Web3Forms.
   - name: contact_form_endpoint
-    label: Contact form endpoint
+    label: Backup form endpoint (only used without a Web3Forms key)
     type: string
     description: 'Where contact form messages are sent. Currently FormSubmit: https://formsubmit.co/ajax/ followed by the
       team email.'

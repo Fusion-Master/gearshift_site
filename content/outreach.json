@@ -14,13 +14,6 @@
       "visible": true,
       "heading": "Photo gallery",
       "intro": ""
-    },
-    {
-      "_block": "recruit",
-      "visible": true,
-      "heading": "Want to help with outreach?",
-      "body": "<p>Find out how you can get involved with Gearshift Robotics.</p>",
-      "button_label": "Learn about joining"
     }
   ],
   "events": [],

@@ -11,8 +11,8 @@
   "season_years": "2026–2027",
   "logo": "/media/general/gear-mark.png",
   "logo_alt": "Gearshift Robotics logo",
-  "recruit_label": "Join the team",
   "contact_form_endpoint": "https://formsubmit.co/ajax/contact@gearshiftrobotics.com",
   "social": [],
-  "copyright_note": "FIRST® and FIRST Tech Challenge are registered trademarks of FIRST. This site is run by students on Gearshift Robotics."
+  "copyright_note": "FIRST® and FIRST Tech Challenge are registered trademarks of FIRST. This site is run by students on Gearshift Robotics.",
+  "web3forms_key": ""
 }
